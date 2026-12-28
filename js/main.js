@@ -1,4 +1,5 @@
 import { allUnits, getParent, getSong, getUnit, pickLimit } from './catalog.js';
+import { dismissDialog } from './components/dialog.js';
 import { hideToast, toast } from './components/toast.js';
 import { $ } from './dom.js';
 import { openExport } from './export/dialog.js';
@@ -11,6 +12,7 @@ import { getPerson, getPicks, isSaved, togglePick } from './store.js';
 import { homeView } from './views/home.js';
 import { refreshUnitView, unitView } from './views/unit.js';
 
+const SITE_TITLE = document.title;
 const screen = $('screen');
 const page = { parent: null, unit: null }; // 都为 null 时是首页
 
@@ -35,33 +37,69 @@ function refresh() {
   refreshUnitView(screen, page.unit);
 }
 
-function openUnit(unit) {
-  Object.assign(page, { parent: getParent(unit), unit });
+function show(unit) {
+  const from = page.parent;
+  Object.assign(page, { parent: unit && getParent(unit), unit });
+  document.title = unit ? `${unit.name} - ${SITE_TITLE}` : SITE_TITLE;
   render();
-  window.scrollTo(0, 0);
+  // 回到首页时，停在刚才那个组合的位置。
+  const tile = !unit && from && screen.querySelector(`[data-key="${from.id}"]`);
+  if (tile) {
+    tile.scrollIntoView({ block: 'center' });
+    tile.focus({ preventScroll: true });
+  } else window.scrollTo(0, 0);
+}
+
+// 组合页的网址是 #组合id。从首页进组合会多一条浏览记录，组合之间切换不会，所以按一次返回键就能回到首页。
+const unitFromUrl = () => getUnit(location.hash.slice(1)) ?? null;
+
+function openUnit(unit) {
+  if (page.unit) history.replaceState(history.state, '', `#${unit.id}`);
+  else history.pushState({ fromHome: true }, '', `#${unit.id}`);
+  show(unit);
+}
+
+function backToList() {
+  if (history.state?.fromHome) history.back();
+  else history.replaceState(null, '', location.pathname + location.search);
+  show(null);
 }
 
 function goHome() {
-  Object.assign(page, { parent: null, unit: null });
-  render();
+  if (page.unit) backToList();
   window.scrollTo(0, 0);
 }
 
-// 从组合页返回时，停在刚才那个组合的位置。
-function backToList() {
-  const { id } = page.parent;
-  goHome();
-  const tile = screen.querySelector(`[data-key="${id}"]`);
-  tile.scrollIntoView({ block: 'center' });
-  tile.focus({ preventScroll: true });
+window.addEventListener('popstate', () => {
+  const unit = unitFromUrl();
+  if (unit === page.unit) return;
+  dismissDialog();
+  show(unit);
+});
+
+// 页面切换时自己控制滚动位置，所以刷新后也要自己恢复。浏览器禁止存储时会报错，忽略就好。
+const SCROLL_KEY = 'esrank-scroll';
+history.scrollRestoration = 'manual';
+window.addEventListener('pagehide', () => {
+  try {
+    sessionStorage.setItem(SCROLL_KEY, window.scrollY);
+  } catch {}
+});
+
+function restoreScroll() {
+  if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+  try {
+    window.scrollTo(0, Number(sessionStorage.getItem(SCROLL_KEY)));
+  } catch {}
 }
 
 const actions = {
   home: backToList,
   unit: id => openUnit(getUnit(id)),
   tab: id => {
-    page.unit = getUnit(id);
-    render();
+    const { scrollY } = window;
+    openUnit(getUnit(id));
+    window.scrollTo(0, scrollY);
   },
   pick: id => {
     const limit = pickLimit(getSong(id).unit);
@@ -99,4 +137,5 @@ $('nameButton').onclick = () => openNameDialog(renderSummary);
 $('exportButton').onclick = () => openExport(renderSummary);
 $('legalButton').onclick = openLegal;
 
-render();
+show(unitFromUrl());
+restoreScroll();

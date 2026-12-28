@@ -28,6 +28,11 @@ export function closeDialog() {
   if (current?.canClose()) dialog.close();
 }
 
+// 页面已经换了，不管能不能关都关掉。
+export function dismissDialog() {
+  if (dialog.open) dialog.close();
+}
+
 dialog.addEventListener('close', () => {
   const { onClose, trigger } = current;
   current = null;
