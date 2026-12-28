@@ -7,8 +7,6 @@ export const unitName = unit =>
     ? `<img class="logo" src="${escapeHtml(unit.logo)}" alt="${escapeHtml(unit.name)}" data-fallback="${escapeHtml(unit.name)}">`
     : `<span class="unit-name ${unit.serifName ? 'serif' : ''}">${escapeHtml(unit.name)}</span>`;
 
-export const historicalTag = unit => (unit.historical ? '<span class="tag">历史组合</span>' : '');
-
 const sum = (units, count) => units.reduce((total, unit) => total + count(unit), 0);
 
 export function unitTile(unit) {
@@ -17,6 +15,6 @@ export function unitTile(unit) {
   return `
     <button type="button" class="tile" style="--unit:${unit.color}" data-action="unit" data-key="${unit.id}">
       ${unitName(unit)}
-      <span class="tile-meta">${historicalTag(unit)}<span class="count ${picked ? 'has-picks' : ''}">${picked} / ${sum(units, pickLimit)}</span></span>
+      <span class="count ${picked ? 'has-picks' : ''}">${picked} / ${sum(units, pickLimit)}</span>
     </button>`;
 }

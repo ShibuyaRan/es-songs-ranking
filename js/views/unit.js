@@ -1,6 +1,6 @@
 import { allUnits, getSongs, getUnit, pickLimit, withSubunits } from '../catalog.js';
 import { refreshSongRow, songRow } from '../components/song-row.js';
-import { historicalTag, unitName } from '../components/tile.js';
+import { unitName } from '../components/tile.js';
 import { escapeHtml } from '../dom.js';
 import { getPicks } from '../store.js';
 
@@ -28,7 +28,7 @@ export function unitView(parent, unit) {
   <button type="button" class="back-link" data-action="home"><svg viewBox="0 0 16 16" width="16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>全部组合</button>
   <div class="hero" style="--unit:${unit.color}">
     ${stepButton(allUnits[index - 1], '上一个', 'M10 3L5 8l5 5')}
-    <div class="hero-name">${unitName(unit)}${historicalTag(unit)}</div>
+    <div class="hero-name">${unitName(unit)}</div>
     ${stepButton(next, '下一个', 'M6 3l5 5-5 5')}
   </div>
   ${tabs(parent, unit)}

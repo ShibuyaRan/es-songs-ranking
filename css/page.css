@@ -96,17 +96,6 @@ main {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-.tile-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tag {
-  color: var(--sand-11);
-  font-size: var(--text-small);
-}
-
 .clear-ranking {
   display: block;
   margin: 24px auto 0;
@@ -167,10 +156,8 @@ main {
 }
 
 .hero-name {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  display: grid;
+  place-items: center;
   min-width: 0;
 }
 
