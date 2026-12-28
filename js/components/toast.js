@@ -6,7 +6,8 @@ export function hideToast() {
   const element = $('toast');
   clearTimeout(timer);
   element.hidden = true;
-  if (element.matches(':popover-open')) element.hidePopover();
+  // iOS 17 以前不支持 popover，也不认识 :popover-open，会直接报错，所以先判断。
+  if (element.showPopover && element.matches(':popover-open')) element.hidePopover();
 }
 
 // action: { label, onClick }，例如「撤销」。

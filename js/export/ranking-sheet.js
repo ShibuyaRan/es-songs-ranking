@@ -1,7 +1,7 @@
 import { getSong, groups, others, pickLimit, withSubunits } from '../catalog.js';
 import { bodyFont, loadFonts, titleFont } from '../fonts.js';
 import { getPerson, getPicks } from '../store.js';
-import { color, createCanvas, fillRounded, loadImages, toJpeg, unitTextColor } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor } from './canvas.js';
 
 export const RANKING_TITLE = '个人向es歌曲喜好表';
 const WIDTH = 1320;
@@ -53,8 +53,7 @@ function drawEmptySlot(ctx, x, y) {
   ctx.strokeStyle = color('gold-7');
   ctx.lineWidth = 1;
   ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.roundRect(x, y + 30, COVER, COVER, 7);
+  roundedPath(ctx, x, y + 30, COVER, COVER, 7);
   ctx.stroke();
   ctx.restore();
   ctx.fillStyle = color('gold-8');

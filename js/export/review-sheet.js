@@ -2,7 +2,7 @@ import { getSong, groups, others, withSubunits } from '../catalog.js';
 import { bodyFont, loadFonts, titleFont } from '../fonts.js';
 import { getReview, getReviewOrder } from '../store.js';
 import { splitText } from '../text.js';
-import { color, createCanvas, fillRounded, loadImages, toJpeg, unitTextColor } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor } from './canvas.js';
 
 export const REVIEW_TITLE = '个人向es乐评';
 
@@ -149,8 +149,7 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
   const coverY = row.y + (row.height - COVER) / 2;
   if (cover) {
     ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(x, coverY, COVER, COVER, 12);
+    roundedPath(ctx, x, coverY, COVER, COVER, 12);
     ctx.clip();
     ctx.drawImage(cover, x, coverY, COVER, COVER);
     ctx.restore();

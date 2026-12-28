@@ -66,9 +66,20 @@ export function createCanvas(width, height, scale) {
   return { canvas, ctx };
 }
 
-export function fillRounded(ctx, x, y, width, height, radius, fill) {
+// iOS 16 以前没有 roundRect。
+export function roundedPath(ctx, x, y, width, height, radius) {
   ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
+  if (ctx.roundRect) return ctx.roundRect(x, y, width, height, radius);
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
+export function fillRounded(ctx, x, y, width, height, radius, fill) {
+  roundedPath(ctx, x, y, width, height, radius);
   ctx.fillStyle = fill;
   ctx.fill();
 }
