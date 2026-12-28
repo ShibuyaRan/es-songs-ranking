@@ -14,11 +14,17 @@ function readKey(key) {
   }
 }
 
+// 最近一次没存进去的内容。之后存成功了就会移除。
+const unsaved = new Set();
+export const isSaved = () => unsaved.size === 0;
+
 function write(key, value) {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    unsaved.delete(key);
   } catch {
-    toast('浏览器存不下了，关掉页面后这次的选择会丢失');
+    unsaved.add(key);
+    toast('浏览器存不下了，关掉页面后这次的改动会丢失', { duration: 6000 });
   }
 }
 

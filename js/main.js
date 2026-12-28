@@ -7,7 +7,7 @@ import { openLegal } from './features/legal.js';
 import { openNameDialog } from './features/name.js';
 import { openReorder } from './features/reorder.js';
 import { openReview } from './features/review.js';
-import { getPerson, getPicks, togglePick } from './store.js';
+import { getPerson, getPicks, isSaved, togglePick } from './store.js';
 import { homeView } from './views/home.js';
 import { refreshUnitView, unitView } from './views/unit.js';
 
@@ -17,7 +17,7 @@ const page = { parent: null, unit: null }; // 都为 null 时是首页
 function renderSummary() {
   const picked = allUnits.reduce((total, unit) => total + getPicks(unit).length, 0);
   const possible = allUnits.reduce((total, unit) => total + pickLimit(unit), 0);
-  $('progressText').textContent = `已选 ${picked} 首`;
+  $('progressText').textContent = `已选 ${picked} 首${isSaved() ? '' : '，没有保存'}`;
   $('bar').style.width = `${(picked / possible) * 100}%`;
   $('nameButton').textContent = getPerson() || '填写昵称';
 }
@@ -66,7 +66,7 @@ const actions = {
   pick: id => {
     const limit = pickLimit(getSong(id).unit);
     if (!togglePick(id)) return toast(`已选满 ${limit} 首，先取消一首`);
-    hideToast();
+    if (isSaved()) hideToast();
     refresh();
   },
   review: id => openReview(id, refresh),
