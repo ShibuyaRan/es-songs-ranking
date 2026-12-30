@@ -116,9 +116,9 @@ dialog input[type='checkbox'] {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px;
+  padding: var(--row-padding);
   border: 0.5px solid color-mix(in srgb, var(--unit) 50%, var(--sand-1));
-  border-radius: 12px;
+  border-radius: var(--row-radius);
   background: color-mix(in srgb, var(--unit) 16%, var(--sand-1));
   cursor: grab;
   user-select: none;

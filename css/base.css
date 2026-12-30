@@ -1,6 +1,10 @@
 :root {
   --font-body: Nunito, 'Chiron GoRound', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
   --font-title: Xiaolai, var(--font-body);
+  /* 歌曲行的圆角和内边距。封面圆角 = 行圆角 - 边框 - 内边距，两条弧线才会平行。 */
+  --row-radius: 12px;
+  --row-padding: 6px;
+  --cover-radius: calc(var(--row-radius) - 0.5px - var(--row-padding));
   --text-small: 12px;
   --text-body: 14px;
   --text-large: 16px;
@@ -192,7 +196,7 @@ a {
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--cover-radius);
   background: var(--sand-4);
   object-fit: cover;
 }

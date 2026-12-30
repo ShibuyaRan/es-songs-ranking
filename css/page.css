@@ -191,14 +191,18 @@ main {
   gap: 8px;
 }
 
-/* 行圆角 12，内边距 6，封面圆角 6。 */
 .song {
   display: flex;
   align-items: center;
   border: 0.5px solid var(--sand-6);
-  border-radius: 12px;
+  border-radius: var(--row-radius);
   background: var(--sand-1);
   overflow-anchor: none;
+}
+
+/* 文字行数多时封面仍贴着左上角，离上边和左边一样远。 */
+.song .cover {
+  align-self: flex-start;
 }
 
 .song.picked {
@@ -216,8 +220,8 @@ main {
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 6px;
-  border-radius: 12px;
+  padding: var(--row-padding);
+  border-radius: var(--row-radius);
   text-align: left;
 }
 

@@ -3,8 +3,11 @@ import { agencies, others } from '../data/index.js';
 
 const API = 'https://ensemble-stars.fandom.com/api.php';
 // 确定不收的类型。
-const SKIP_CATEGORIES = ['Solo Song', 'Cover Song', 'Ultimate 9 Song'].map(name => `Category:${name}`);
+const SKIP_CATEGORIES = ['Solo Song', 'Cover Song', 'Ultimate 9 Song', 'New Years Song'].map(name => `Category:${name}`);
 const SKIP_TYPES = /stage play only|limited beatmap|global only/i;
+// 确定不收的单首歌（Wiki 页面名）：solo 串烧，以及游戏里没有的搞笑曲。
+const SKIP_PAGES =
+  /^(Solo Medley \(|Ohanashi-dan no Kyoku \(|Ijiwaruna Sena no Zenshin ni Kabi)/;
 // 网站已经有，但原名和 Wiki 写法不同的歌：Wiki 页面名 → 网站的歌曲 id。
 const SAME_SONG = {
   'ONLY YOUR STARS! (10th Anniversary Mix) (Song)': 's0301',
@@ -56,7 +59,7 @@ function parse(page) {
     names: [field('Kanji'), field('Name'), page.title.replace(/ \(Song\)$/, '')].filter(Boolean),
     unit: field('Unit').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replaceAll("''", ''),
     date: year ? `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}` : '日期未知',
-    skip: Boolean(page.categories?.length) || SKIP_TYPES.test(field('Type')),
+    skip: Boolean(page.categories?.length) || SKIP_TYPES.test(field('Type')) || SKIP_PAGES.test(page.title),
   };
 }
 
@@ -79,6 +82,6 @@ const missing = wiki
   .filter(song => !song.skip && !ids.has(SAME_SONG[song.page]) && !song.names.some(name => known.has(normalize(name))))
   .sort((a, b) => b.date.localeCompare(a.date));
 
-console.log(`Wiki 上有 ${wiki.length} 首，其中 ${missing.length} 首网站还没有（solo、翻唱、舞台剧等不收的歌没有列出）。`);
-console.log('日期是日服的，国服一般晚几个月。');
+console.log(`Wiki 上有 ${wiki.length} 首，其中 ${missing.length} 首网站还没有（solo、翻唱、跨年曲、舞台剧等不收的歌没有列出）。`);
+console.log('日期是日服的。网站按日服进度加歌，还没有中文名的 title 填 null。');
 for (const song of missing) console.log(`  ${song.date}  ${song.unit}  ${song.names[0]}`);
