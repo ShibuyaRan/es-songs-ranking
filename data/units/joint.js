@@ -244,5 +244,14 @@ export default {
       source: '26.12首次更新',
       cover: 'assets/covers/joint/s0304.webp',
     },
+    {
+      id: 's0318',
+      title: null,
+      original: 'RevolTrad～維新伝心～',
+      performer: 'MaM with 红月',
+      date: '2018-10-24',
+      kind: '组合合作',
+      cover: 'assets/covers/mam/s0318.webp',
+    },
   ],
 };

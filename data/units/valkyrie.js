@@ -131,12 +131,5 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/mam/s0062.webp',
     },
-    {
-      id: 's0308',
-      title: '沙上楼阁',
-      original: '砂上ノ楼閣',
-      date: '2016-12-21',
-      cover: 'assets/covers/valkyrie/s0308.webp',
-    },
   ],
 };

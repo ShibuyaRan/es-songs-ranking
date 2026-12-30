@@ -86,12 +86,5 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/mam/s0219.webp',
     },
-    {
-      id: 's0318',
-      title: null,
-      original: 'RevolTrad～維新伝心～',
-      date: '2018-10-24',
-      cover: 'assets/covers/mam/s0318.webp',
-    },
   ],
 };

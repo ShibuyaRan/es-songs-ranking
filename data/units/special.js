@@ -195,5 +195,14 @@ export default {
       source: '26.12首次更新',
       cover: 'assets/covers/special/s0278.webp',
     },
+    {
+      id: 's0308',
+      title: '沙上楼阁',
+      original: '砂上ノ楼閣',
+      performer: '旧Valkyrie',
+      date: '2016-12-21',
+      kind: '追忆与旧组合',
+      cover: 'assets/covers/valkyrie/s0308.webp',
+    },
   ],
 };
